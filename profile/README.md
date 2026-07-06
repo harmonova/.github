@@ -1,7 +1,7 @@
 # Harmonova
 <img width="1774" height="887" alt="harmonova-2-" src="https://github.com/user-attachments/assets/29acf51b-efcd-4d1f-92b9-2e620659e868" />
 
-
+---
 > A **deterministic-first music-theory engine and generative beat composer**, built as a learning vehicle for Spring AI + multi-agent (MCP) architecture. All musical facts are computed by pure Java; the LLM is used **only** for natural-language orchestration — never for deterministic music operations.
 
 Harmonova is a small **polyrepo** of four services. The core theory engine has zero AI/Spring dependencies; an MCP server exposes it as tools; a Spring Boot web app orchestrates two agents (a music tutor and a beat maker) over it with RAG; and an out-of-tree Python service is the sole home for server-side audio/ML.
@@ -9,22 +9,7 @@ Harmonova is a small **polyrepo** of four services. The core theory engine has z
 ---
 
 ## Architecture at a glance
-
-```
-                                 ┌─────────────────────────────┐
-        Browser (index.html) ───▶│  harmonova (Spring Boot web) │
-        Web Audio / pitch detect │  REST · DTOs · agents · RAG  │
-                                 └───────────┬──────────┬───────┘
-                          MCP (JSON-RPC)     │          │  HTTP (multipart / JSON)
-                                 ┌───────────▼──────┐   │   ┌──────────────────────────────┐
-                                 │ harmonova-mcp-   │   └──▶│ harmonova-audio-analysis-     │
-                                 │ server (@Tool)   │       │ service (Python / FastAPI)    │
-                                 └───────────┬──────┘       │ librosa · torch · MERT-v1-95M │
-                                             │              └──────────────────────────────┘
-                                 ┌───────────▼──────┐
-                                 │  harmonova-core  │  pure Java, no Spring / no AI / no audio
-                                 └──────────────────┘
-```
+<img width="1672" height="941" alt="harmonova-ts" src="https://github.com/user-attachments/assets/3b5cdaa9-6876-4516-9d52-367f19be3cb3" />
 
 **Dependencies point inward only.** `harmonova` and `harmonova-mcp-server` depend on `harmonova-core`; core depends on neither. The Python audio service sits **outside** this graph — the web app reaches it over HTTP through exactly one thin proxy.
 
