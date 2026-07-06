@@ -1,4 +1,5 @@
 # Harmonova
+<img width="1774" height="887" alt="harmonova-2-" src="https://github.com/user-attachments/assets/29acf51b-efcd-4d1f-92b9-2e620659e868" />
 
 > A **deterministic-first music-theory engine and generative beat composer**, built as a learning vehicle for Spring AI + multi-agent (MCP) architecture. All musical facts are computed by pure Java; the LLM is used **only** for natural-language orchestration — never for deterministic music operations.
 
