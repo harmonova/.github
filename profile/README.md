@@ -1,6 +1,7 @@
 # Harmonova
 <img width="1774" height="887" alt="harmonova-2-" src="https://github.com/user-attachments/assets/29acf51b-efcd-4d1f-92b9-2e620659e868" />
 
+
 > A **deterministic-first music-theory engine and generative beat composer**, built as a learning vehicle for Spring AI + multi-agent (MCP) architecture. All musical facts are computed by pure Java; the LLM is used **only** for natural-language orchestration — never for deterministic music operations.
 
 Harmonova is a small **polyrepo** of four services. The core theory engine has zero AI/Spring dependencies; an MCP server exposes it as tools; a Spring Boot web app orchestrates two agents (a music tutor and a beat maker) over it with RAG; and an out-of-tree Python service is the sole home for server-side audio/ML.
